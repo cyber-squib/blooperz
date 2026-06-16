@@ -865,30 +865,73 @@ progress={
 -->8
 -- setup --
 
-_game=setmetatable({},game)
+function _init()
 
-_game:create(baller):init({
+  _game=setmetatable({},game)
 
-  _game:create(blocker):init(-16);
+  _game:create(baller):init({
 
-  _game:create(blocker):init(56);
+    _game:create(blocker)
+     :init(-16);
 
-})
+    _game:create(blocker)
+     :init(56);
 
-_game:create(progress):init()
+  })
+
+  _game:create(progress):init()
+
+  _game:create(checkpoint)
+   :init()
+
+end
 
 function _update60()
 
   _game:update(11)
 
 end
+-->8
+-- checkpoint --
+
+checkpoint={
+
+   x=64;
+   
+   y=64;
+   
+  init=function(s)
+  
+    return s
+    
+  end;
+
+  update=function(s)
+
+    s:draw()
+
+    s:step()
+
+  end;
+  
+  draw=function(s)
+  
+    circ(s.x,s.y,8,8)
+  
+  end;
+  
+  step=function(s)
+  
+  end;
+
+}checkpoint.__index=checkpoint
 __gfx__
 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00bbbbbbbb000000000000000000000000
 bbbbbbbbb000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00bbbbb0ccbbbbbbbb000000000000000000000000
 bbb0000b0ccc0bbbbbbbbbb7777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb77bbbbbbbbbbbbbb00ccbbbb0ccc000bbbbb000000000000000000000000
-bb0cccc0c66c0bbbbbbbbb78887bbbbbbbbbbbb777bbbbbbbbb777777777bbbbbbb7887bbbbbbbbbbbb0ccccbbb0ccc6c1c00bbb000000000000000000000000
-bb0c66cccc6c0bbbbbbbb788887bbbbbbbbbbbb7887bbbbbbbb788888887bbbbbb788887bbb77bbbbb0cccccbbb0ccc6c1ccc0bb000000000000000000000000
-bb0c6cccccccc0bbbbbb7888887bbbbbbb7777778887bbbbbbb788888873bbbbbb7888887b787bbbbb0ccc16bb0cccccccc6cc0b000000000000000000000000
+bb0cccc0c99c0bbbbbbbbb78887bbbbbbbbbbbb777bbbbbbbbb777777777bbbbbbb7887bbbbbbbbbbbb0ccccbbb0ccc6c1c00bbb000000000000000000000000
+bb0c99cccc9c0bbbbbbbb788887bbbbbbbbbbbb7887bbbbbbbb788888887bbbbbb788887bbb77bbbbb0cccccbbb0ccc6c1ccc0bb000000000000000000000000
+bb0c9cccccccc0bbbbbb7888887bbbbbbb7777778887bbbbbbb788888873bbbbbb7888887b787bbbbb0ccc16bb0cccccccc6cc0b000000000000000000000000
 b0ccccccc0ccc0bbbbb78888887bbbbbbb78888888887bbbbbb78888873bbbbbbb7e888887887bbbb0cccc16bb0ccccc6cc6ccc0000000000000000000000000
 b0ccccccc0ccc0bbbbb7888888777bbbbb788888888887bbbbb78888887bbbbbbb37e88888887bbbb0cccc1cbb0ccccc6cc6ccc0000000000000000000000000
 b0cccc0cccc6c0bbbbb7ee8888887bbbbb788888888887bbbbb788888887bbbbbbb37e8888887bbbb0cccc1cbb0cccccccccccc0000000000000000000000000
